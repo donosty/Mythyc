@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16
+    container_name: postgres-db
+
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+    # Puerto para inspeccionar BD (DBeaver, etc.)
+    ports:
+      - "5433:5432"
+    volumes:
+      # Volumen de persistencia
+      - postgres_data:/var/lib/postgresql/data
+      # Inicializar la BD: schema primero, luego datos de prueba
+      - ./database/01_db_comercio_superheroes_v2.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./database/02_seed_data.sql:/docker-entrypoint-initdb.d/02_seed.sql
+      - ./database/03_seed_prod.sql:/docker-entrypoint-initdb.d/03_seed_prod.sql
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: dev
+    container_name: backend-app
+
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - PORT=${PORT}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - DB_HOST=${DB_HOST}
+      - FRONTEND_URL=${FRONTEND_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - NODE_ENV=${NODE_ENV}
+
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+    networks:
+      - app-network
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: dev
+    container_name: frontend-app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - app-network
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+
+volumes:
+  postgres_data:
+networks:
+  app-network:

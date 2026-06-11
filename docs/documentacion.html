@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mythic — Documentación Técnica</title>
+<style>
+  /* ── Tipografía y reset ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    color: #1f2937;
+    background: #fff;
+    line-height: 1.6;
+  }
+
+  /* ── Layout de página ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 20px;
+    padding: 20mm 22mm 18mm;
+    background: #fff;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ── Portada ── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 257mm;
+    text-align: center;
+    background: linear-gradient(160deg, #0ea5e9 0%, #0369a1 100%);
+    color: #fff;
+    border-radius: 4px;
+    margin: -20mm -22mm -18mm;
+    padding: 40mm 30mm;
+  }
+  .cover h1 { font-size: 52pt; font-weight: 900; letter-spacing: 4px; margin-bottom: 6px; }
+  .cover .subtitle { font-size: 15pt; opacity: .85; margin-bottom: 40px; }
+  .cover .divider { width: 80px; height: 3px; background: rgba(255,255,255,.5); margin: 0 auto 40px; }
+  .cover .meta { font-size: 11pt; opacity: .75; line-height: 2; }
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 4px 18px;
+    font-size: 9pt;
+    margin: 4px;
+    letter-spacing: .5px;
+  }
+  .cover .badges { margin-top: 30px; }
+
+  /* ── Encabezados de sección ── */
+  h2 {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #0369a1;
+    border-bottom: 2px solid #0ea5e9;
+    padding-bottom: 6px;
+    margin: 28px 0 16px;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1e40af;
+    margin: 18px 0 8px;
+  }
+  h4 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #374151;
+    margin: 12px 0 4px;
+  }
+
+  /* ── Párrafos y listas ── */
+  p { margin-bottom: 8px; }
+  ul, ol { margin: 6px 0 10px 20px; }
+  li { margin-bottom: 3px; }
+
+  /* ── Código inline ── */
+  code {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9.5pt;
+    color: #0369a1;
+  }
+
+  /* ── Tablas ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 10px 0 18px;
+  }
+  th {
+    background: #0369a1;
+    color: #fff;
+    text-align: left;
+    padding: 7px 10px;
+    font-weight: 600;
+  }
+  td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f0f9ff; }
+
+  /* ── Cajas informativas ── */
+  .info-box {
+    background: #f0f9ff;
+    border-left: 4px solid #0ea5e9;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 10pt;
+  }
+  .warn-box {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 10pt;
+  }
+
+  /* ── Diagrama de arquitectura ── */
+  .arch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .arch-box {
+    background: #0369a1;
+    color: #fff;
+    border-radius: 8px;
+    padding: 12px 18px;
+    text-align: center;
+    min-width: 110px;
+    font-size: 9pt;
+    font-weight: 600;
+  }
+  .arch-box span { display: block; font-size: 8pt; opacity: .8; margin-top: 2px; font-weight: 400; }
+  .arch-box.light { background: #e0f2fe; color: #0369a1; border: 2px solid #0ea5e9; }
+  .arch-arrow {
+    font-size: 18pt;
+    color: #0ea5e9;
+    padding: 0 6px;
+    line-height: 1;
+  }
+
+  /* ── Grid de tecnologías ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .tech-card {
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .tech-card h4 { color: #0369a1; margin: 0 0 6px; font-size: 10pt; }
+  .tech-card ul { margin: 0; padding-left: 14px; font-size: 9.5pt; }
+
+  /* ── Método badge ── */
+  .method {
+    display: inline-block;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    font-family: monospace;
+    margin-right: 4px;
+  }
+  .get  { background: #dcfce7; color: #15803d; }
+  .post { background: #dbeafe; color: #1d4ed8; }
+  .put  { background: #fef9c3; color: #92400e; }
+  .del  { background: #fee2e2; color: #dc2626; }
+
+  /* ── Números de sección ── */
+  .section-num {
+    display: inline-block;
+    background: #0369a1;
+    color: #fff;
+    border-radius: 999px;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    font-size: 10pt;
+    font-weight: 700;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* ── Índice ── */
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 5px 0;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 10.5pt;
+  }
+  .toc-item a { color: #1e40af; text-decoration: none; }
+  .toc-pg { color: #64748b; font-size: 9.5pt; }
+
+  /* ── Pie de página ── */
+  .page-footer {
+    margin-top: 20px;
+    padding-top: 8px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 8.5pt;
+    color: #94a3b8;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ── Impresión ── */
+  @media print {
+    body { margin: 0; }
+    .page { margin: 0; border-radius: 0; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    .no-print { display: none; }
+  }
+
+  @page { size: A4; margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  PORTADA                                     -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <h1>MYTHIC</h1>
+    <div class="subtitle">Tienda de Coleccionables — Documentación Técnica</div>
+    <div class="divider"></div>
+    <div class="meta">
+      <div>Versión 1.0 &nbsp;·&nbsp; Junio 2026</div>
+      <div>Proyecto de Desarrollo de Software</div>
+      <div style="margin-top:8px;">Autores: Marcos Zaid Aguila Corneo &nbsp;·&nbsp; Jose Angel Macias Anaya &nbsp;·&nbsp; Diego Castillo Alcantar &nbsp;·&nbsp;  Ismael Vazquez Lopez</div>
+    </div>
+    <div class="badges">
+      <span class="badge">React 19</span>
+      <span class="badge">Node.js + Express 5</span>
+      <span class="badge">PostgreSQL 16</span>
+      <span class="badge">Docker</span>
+      <span class="badge">Tailwind CSS</span>
+      <span class="badge">JWT Auth</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  ÍNDICE                                      -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page">
+  <h2>Contenido</h2>
+  <div class="toc-item"><a href="#desc">1. Descripción del Proyecto</a><span class="toc-pg">3</span></div>
+  <div class="toc-item"><a href="#arch">2. Arquitectura del Sistema</a><span class="toc-pg">3</span></div>
+  <div class="toc-item"><a href="#stack">3. Stack Tecnológico</a><span class="toc-pg">4</span></div>
+  <div class="toc-item"><a href="#infra">4. Infraestructura Docker</a><span class="toc-pg">4</span></div>
+  <div class="toc-item"><a href="#db">5. Estructura de la Base de Datos</a><span class="toc-pg">5</span></div>
+  <div class="toc-item"><a href="#auth">6. Flujo de Autenticación</a><span class="toc-pg">6</span></div>
+  <div class="toc-item"><a href="#api">7. API REST — Endpoints</a><span class="toc-pg">7</span></div>
+  <div class="toc-item"><a href="#frontend">8. Frontend — Páginas y Componentes</a><span class="toc-pg">8</span></div>
+  <div class="toc-item"><a href="#features">9. Funcionalidades Implementadas</a><span class="toc-pg">9</span></div>
+  <div class="toc-item"><a href="#data">10. Datos de Catálogo</a><span class="toc-pg">10</span></div>
+  <div class="toc-item"><a href="#scope">11. Alcance del Proyecto</a><span class="toc-pg">10</span></div>
+
+  <div class="page-footer">
+    <span>MYTHIC — Documentación Técnica</span>
+    <span>Junio 2026</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  DESCRIPCIÓN + ARQUITECTURA                  -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="desc"><span class="section-num">1</span>Descripción del Proyecto</h2>
+
+  <p>
+    <strong>Mythic</strong> es una plataforma de comercio electrónico especializada en artículos
+    coleccionables de cultura pop: figuras de acción, estatuas, Funko Pop, cómics,
+    réplicas, ropa y accesorios de universos como Marvel, DC, Dragon Ball, anime,
+    deportes y cine.
+  </p>
+
+  <p>
+    El sistema permite a los usuarios registrarse, explorar un catálogo filtrable,
+    guardar productos en una wishlist personal, agregar artículos a un carrito de
+    compras y gestionar su perfil de cuenta. La plataforma está construida como una
+    <strong>Single Page Application (SPA)</strong> con una API REST como backend y
+    PostgreSQL como motor de persistencia, todo orquestado mediante Docker Compose.
+  </p>
+
+  <div class="info-box">
+    <strong>Alcance del sistema:</strong> La plataforma no incluye pasarela de pago, gestión de envíos
+    ni facturación. El carrito representa la intención de compra del usuario.
+  </div>
+
+  <h2 id="arch"><span class="section-num">2</span>Arquitectura del Sistema</h2>
+
+  <p>
+    El proyecto sigue una arquitectura de <strong>tres capas</strong> desacopladas,
+    comunicadas a través de HTTP/REST con autenticación basada en cookies JWT.
+  </p>
+
+  <div class="arch">
+    <div class="arch-box light">
+      Navegador<br/>
+      <span>React SPA · Vite</span>
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">
+      API REST<br/>
+      <span>Node.js · Express 5</span>
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">
+      Base de Datos<br/>
+      <span>PostgreSQL 16</span>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Capa</th><th>Tecnología</th><th>Responsabilidad</th></tr>
+    <tr>
+      <td><strong>Presentación</strong></td>
+      <td>React 19 + Vite + Tailwind CSS</td>
+      <td>Interfaz de usuario, rutas del cliente, gestión del estado de sesión</td>
+    </tr>
+    <tr>
+      <td><strong>Lógica de negocio</strong></td>
+      <td>Node.js + Express 5 + Sequelize</td>
+      <td>Validación, autenticación JWT, consultas a la BD, respuestas JSON</td>
+    </tr>
+    <tr>
+      <td><strong>Persistencia</strong></td>
+      <td>PostgreSQL 16</td>
+      <td>Almacenamiento de usuarios, productos, wishlist, carrito e imágenes</td>
+    </tr>
+    <tr>
+      <td><strong>Orquestación</strong></td>
+      <td>Docker Compose</td>
+      <td>Gestión de los tres servicios (frontend, backend, db) en red aislada</td>
+    </tr>
+  </table>
+
+  <h3>Patrón backend</h3>
+  <p>
+    El backend implementa el patrón <strong>Router → Controller</strong>:
+    cada recurso tiene su propio router (archivo de rutas) que delega
+    la lógica a un controlador. El middleware de autenticación se aplica
+    por ruta, no globalmente.
+  </p>
+
+  <div class="page-footer">
+    <span>MYTHIC — Documentación Técnica</span>
+    <span>§2 Arquitectura</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  STACK + DOCKER                              -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="stack"><span class="section-num">3</span>Stack Tecnológico</h2>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h4>Frontend</h4>
+      <ul>
+        <li>React 19</li>
+        <li>React Router DOM 7</li>
+        <li>Tailwind CSS 3</li>
+        <li>Axios 1.8</li>
+        <li>Vite 6</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h4>Backend</h4>
+      <ul>
+        <li>Node.js 20 (ES Modules)</li>
+        <li>Express 5</li>
+        <li>Sequelize 6</li>
+        <li>pg + pg-hstore</li>
+        <li>jsonwebtoken 9</li>
+        <li>bcrypt 5</li>
+        <li>cookie-parser</li>
+        <li>dotenv 16</li>
+        <li>cors</li>
+        <li>nodemon (dev)</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h4>Base de Datos e Infra</h4>
+      <ul>
+        <li>PostgreSQL 16</li>
+        <li>Docker Compose</li>
+        <li>Nginx (prod)</li>
+        <li>Node 20 Alpine (prod)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="infra"><span class="section-num">4</span>Infraestructura Docker</h2>
+
+  <p>
+    El proyecto se despliega con <strong>Docker Compose</strong> en una red
+    interna <code>app-network</code> con tres servicios independientes.
+  </p>
+
+  <table>
+    <tr><th>Servicio</th><th>Imagen</th><th>Puerto expuesto</th><th>Descripción</th></tr>
+    <tr>
+      <td><code>db</code></td>
+      <td>postgres:16</td>
+      <td>5433 → 5432</td>
+      <td>Base de datos. Inicializa el schema y el seed automáticamente al primer arranque.</td>
+    </tr>
+    <tr>
+      <td><code>backend</code></td>
+      <td>node:20 (custom)</td>
+      <td>4000 → 4000</td>
+      <td>API REST con hot-reload via nodemon en desarrollo.</td>
+    </tr>
+    <tr>
+      <td><code>frontend</code></td>
+      <td>node:20-alpine (custom)</td>
+      <td>5173 → 5173</td>
+      <td>SPA con Vite en desarrollo; Nginx en producción.</td>
+    </tr>
+  </table>
+
+  <h3>Scripts de inicialización de la base de datos</h3>
+  <p>
+    PostgreSQL ejecuta los archivos <code>.sql</code> montados en
+    <code>/docker-entrypoint-initdb.d/</code> en orden alfabético,
+    solo en el primer arranque (volumen vacío).
+  </p>
+
+  <table>
+    <tr><th>Archivo</th><th>Propósito</th></tr>
+    <tr><td><code>01_schema.sql</code></td><td>Crea todos los tipos ENUM, tablas, índices y restricciones de la BD.</td></tr>
+    <tr><td><code>02_seed.sql</code></td><td>Inserta universos, franquicias, personajes, fabricantes, categorías y 31 productos con imágenes.</td></tr>
+    <tr><td><code>03_seed_prod.sql</code></td><td>Añade 12 productos adicionales con sus fabricantes, franquicias y personajes correspondientes.</td></tr>
+  </table>
+
+  <div class="warn-box">
+    <strong>Nota de despliegue:</strong> Para reinicializar la base de datos con cambios en los scripts
+    SQL es necesario destruir el volumen persistente:<br/>
+    <code>docker compose down -v &amp;&amp; docker compose up --build</code>
+  </div>
+
+  <h3>Variables de entorno (<code>.env</code>)</h3>
+  <table>
+    <tr><th>Variable</th><th>Descripción</th></tr>
+    <tr><td><code>DB_NAME</code></td><td>Nombre de la base de datos PostgreSQL</td></tr>
+    <tr><td><code>DB_USER</code></td><td>Usuario de conexión a la BD</td></tr>
+    <tr><td><code>DB_PASSWORD</code></td><td>Contraseña del usuario de BD</td></tr>
+    <tr><td><code>DB_HOST</code></td><td>Host del servicio de BD (nombre del servicio Docker: <code>db</code>)</td></tr>
+    <tr><td><code>PORT</code></td><td>Puerto en que escucha el backend (4000)</td></tr>
+    <tr><td><code>FRONTEND_URL</code></td><td>URL del frontend para la política CORS</td></tr>
+    <tr><td><code>JWT_SECRET</code></td><td>Clave secreta para firmar y verificar tokens JWT</td></tr>
+    <tr><td><code>NODE_ENV</code></td><td>Entorno de ejecución (<code>development</code> / <code>production</code>)</td></tr>
+  </table>
+
+  <div class="page-footer">
+    <span>MYTHIC — Documentación Técnica</span>
+    <span>§3–4 Stack e Infraestructura</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  BASE DE DATOS                               -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="db"><span class="section-num">5</span>Estructura de la Base de Datos</h2>
+
+  <p>
+    El modelo de datos está definido en PostgreSQL con tipos ENUM personalizados
+    y llaves foráneas con integridad referencial. A continuación se describen
+    las tablas principales.
+  </p>
+
+  <h3>Tipos ENUM definidos</h3>
+  <table>
+    <tr><th>Tipo</th><th>Valores posibles</th></tr>
+    <tr><td><code>condicion_producto</code></td><td>nuevo · usado · restaurado</td></tr>
+    <tr><td><code>tipo_coleccionable</code></td><td>figura_accion · estatua · busto · funko_pop · comic · poster · ropa · accesorio · replica · otro</td></tr>
+    <tr><td><code>universo_tipo</code></td><td>marvel · dc · dark_horse · image · independiente · otro</td></tr>
+    <tr><td><code>tipo_movimiento</code></td><td>entrada · salida · ajuste · devolucion</td></tr>
+  </table>
+
+  <h3>Tablas principales</h3>
+  <table>
+    <tr><th>Tabla</th><th>PK</th><th>Descripción</th></tr>
+    <tr><td><code>cuentas</code></td><td>id_cuenta</td><td>Credenciales de acceso: nombre_usuario, correo, contraseña (bcrypt). Incluye dirección del cliente y auditoría (ultimo_login, activo).</td></tr>
+    <tr><td><code>clientes</code></td><td>id_cliente</td><td>Datos personales vinculados a una cuenta: nombre, apellido, teléfono, fecha_nacimiento.</td></tr>
+    <tr><td><code>universos</code></td><td>id_universo</td><td>Universos ficticios o reales (editorial: marvel, dc, independiente, otro).</td></tr>
+    <tr><td><code>franquicias</code></td><td>id_franquicia</td><td>Franquicias dentro de un universo (Avengers, Dragon Ball Z, Strange Tales, etc.).</td></tr>
+    <tr><td><code>personajes</code></td><td>id_personaje</td><td>Personajes con nombre heroico, nombre real y franquicia de pertenencia.</td></tr>
+    <tr><td><code>fabricantes</code></td><td>id_fabricante</td><td>Fabricantes de coleccionables (Hot Toys, Hasbro, Funko, Bandai, etc.).</td></tr>
+    <tr><td><code>categorias</code></td><td>id_categoria</td><td>Categorías de productos vinculadas al ENUM tipo_coleccionable.</td></tr>
+    <tr><td><code>productos</code></td><td>id_producto</td><td>Catálogo de artículos. Incluye precio, stock, condición, escala, dimensiones, edición limitada y tiraje.</td></tr>
+    <tr><td><code>productos_personajes</code></td><td>(id_producto, id_personaje)</td><td>Relación N:M entre productos y personajes.</td></tr>
+    <tr><td><code>producto_imagenes</code></td><td>id_imagen</td><td>URLs de imágenes por producto. El campo <code>es_principal</code> indica la imagen principal para catálogo y carrusel.</td></tr>
+    <tr><td><code>producto_etiquetas</code></td><td>(id_producto, etiqueta)</td><td>Etiquetas libres para búsqueda y filtrado futuro.</td></tr>
+    <tr><td><code>wishlists</code></td><td>id_wishlist</td><td>Lista de deseos por cliente. Se crea automáticamente en el primer guardado.</td></tr>
+    <tr><td><code>wishlists_detalle</code></td><td>(id_wishlist, id_producto)</td><td>Productos dentro de cada wishlist.</td></tr>
+    <tr><td><code>carritos</code></td><td>id_carrito</td><td>Carrito de compras por cliente. Uno por cliente.</td></tr>
+    <tr><td><code>carritos_detalle</code></td><td>(id_carrito, id_producto)</td><td>Productos en el carrito con cantidad. Si el stock llega a 0, el ítem se elimina automáticamente.</td></tr>
+    <tr><td><code>inventario_movimientos</code></td><td>id_movimiento</td><td>Registro histórico de movimientos de inventario por producto.</td></tr>
+    <tr><td><code>cupones</code></td><td>id_cupon</td><td>Cupones de descuento porcentual o fijo con fechas y límite de usos.</td></tr>
+    <tr><td><code>resenas</code></td><td>id_resena</td><td>Reseñas de productos por cliente con calificación 1–5 y verificación de compra.</td></tr>
+  </table>
+
+  <div class="page-footer">
+    <span>MYTHIC — Documentación Técnica</span>
+    <span>§5 Base de Datos</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  AUTENTICACIÓN + API                         -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="auth"><span class="section-num">6</span>Flujo de Autenticación</h2>
+
+  <p>
+    La autenticación está basada en <strong>JWT almacenado en cookie httpOnly</strong>.
+    El token no es accesible desde JavaScript del cliente, lo que mitiga ataques XSS.
+  </p>
+
+  <h3>Registro</h3>
+  <ol>
+    <li>El usuario envía <code>nombre_usuario</code>, <code>nombre</code>, <code>apellido</code>, <code>correo</code> y <code>password</code>.</li>
+    <li>El backend verifica que el correo y nombre de usuario no existan.</li>
+    <li>La contraseña se hashea con <strong>bcrypt</strong> (salt rounds: 10).</li>
+    <li>Se insertan registros en <code>cuentas</code> y <code>clientes</code> dentro de la misma operación.</li>
+    <li>Se genera un JWT con payload <code>{ id: id_cuenta, correo }</code> y expiración de 24 horas.</li>
+    <li>El JWT se entrega como cookie <code>httpOnly; SameSite=Strict; Secure=true</code> (en producción).</li>
+  </ol>
+
+  <h3>Inicio de sesión</h3>
+  <ol>
+    <li>El usuario envía <code>correo</code> y <code>password</code>.</li>
+    <li>El backend consulta <code>cuentas</code> por correo y compara el hash con <code>bcrypt.compare()</code>.</li>
+    <li>Si es correcto, actualiza <code>ultimo_login</code> y emite un nuevo JWT como cookie.</li>
+  </ol>
+
+  <h3>Autorización de rutas protegidas</h3>
+  <p>
+    El middleware <code>authMiddleware.js</code> intercepta las rutas protegidas:
+    lee el token de la cookie (o del header <code>Authorization: Bearer …</code>),
+    lo verifica con <code>jwt.verify()</code> y expone <code>req.user = { id, correo }</code>
+    al controlador.
+  </p>
+
+  <h3>Cierre de sesión</h3>
+  <p>
+    El backend ejecuta <code>res.clearCookie("token")</code>, eliminando la cookie del navegador.
+    No se requiere lista negra de tokens porque la expiración de 24 h limita la ventana de riesgo.
+  </p>
+
+  <h2 id="api"><span class="section-num">7</span>API REST — Endpoints</h2>
+
+  <p>Todos los endpoints están prefijados con <code>/api</code>. Base URL: <code>http://localhost:4000</code></p>
+
+  <h3>Usuarios (<code>usuario_router.js</code>)</h3>
+  <table>
+    <tr><th>Método</th><th>Ruta</th><th>Auth</th><th>Descripción</th></tr>
+    <tr>
+      <td><span class="method post">POST</span></td>
+      <td><code>/registro</code></td><td>—</td>
+      <td>Crea cuenta + cliente. Devuelve cookie JWT.</td>
+    </tr>
+    <tr>
+      <td><span class="method post">POST</span></td>
+      <td><code>/login</code></td><td>—</td>
+      <td>Verifica credenciales y emite cookie JWT.</td>
+    </tr>
+    <tr>
+      <td><span class="method get">GET</span></td>
+      <td><code>/info-usuario</code></td><td>✓</td>
+      <td>Devuelve datos de cuenta + cliente del usuario autenticado.</td>
+    </tr>
+    <tr>
+      <td><span class="method put">PUT</span></td>
+      <td><code>/actualizar-usuario</code></td><td>✓</td>
+      <td>Actualiza nombre_usuario, correo, nombre o apellido (requiere contraseña actual).</td>
+    </tr>
+    <tr>
+      <td><span class="method post">POST</span></td>
+      <td><code>/logout</code></td><td>—</td>
+      <td>Elimina la cookie de sesión.</td>
+    </tr>
+  </table>
+
+  <h3>Carrusel (<code>eventos_router.js</code>)</h3>
+  <table>
+    <tr><th>Método</th><th>Ruta</th><th>Auth</th><th>Descripción</th></tr>
+    <tr>
+      <td><span class="method get">GET</span></td>
+      <td><code>/principal</code></td><td>✓</td>
+      <td>Devuelve imágenes principales de productos en orden aleatorio para el carrusel.</td>
+    </tr>
+  </table>
+
+  <h3>Productos y colecciones (<code>productos_router.js</code>)</h3>
+  <table>
+    <tr><th>Método</th><th>Ruta</th><th>Auth</th><th>Descripción</th></tr>
+    <tr>
+      <td><span class="method get">GET</span></td>
+      <td><code>/productos</code></td><td>✓</td>
+      <td>Lista el catálogo. Acepta query params: <code>categoria</code>, <code>fabricante</code>, <code>condicion</code>, <code>universo</code>, <code>orden</code>.</td>
+    </tr>
+    <tr>
+      <td><span class="method get">GET</span></td>
+      <td><code>/articulos/:id</code></td><td>✓</td>
+      <td>Detalle de un producto: datos, todas sus imágenes y personajes asociados.</td>
+    </tr>
+    <tr>
+      <td><span class="method get">GET</span></td>
+      <td><code>/wishlist</code></td><td>✓</td>
+      <td>Devuelve todos los productos en la wishlist del usuario autenticado.</td>
+    </tr>
+    <tr>
+      <td><span class="method post">POST</span></td>
+      <td><code>/wishlist</code></td><td>✓</td>
+      <td>Agrega un producto a la wishlist. No requiere stock disponible.</td>
+    </tr>
+    <tr>
+      <td><span class="method del">DELETE</span></td>
+      <td><code>/wishlist/:id_producto</code></td><td>✓</td>
+      <td>Elimina un producto de la wishlist del usuario.</td>
+    </tr>
+    <tr>
+      <td><span class="method get">GET</span></td>
+      <td><code>/carrito</code></td><td>✓</td>
+      <td>Devuelve el contenido del carrito. Elimina automáticamente ítems con stock = 0.</td>
+    </tr>
+    <tr>
+      <td><span class="method post">POST</span></td>
+      <td><code>/carrito</code></td><td>✓</td>
+      <td>Agrega un producto al carrito (requiere stock > 0). Si ya existe, incrementa cantidad.</td>
+    </tr>
+    <tr>
+      <td><span class="method del">DELETE</span></td>
+      <td><code>/carrito/:id_producto</code></td><td>✓</td>
+      <td>Elimina un artículo del carrito del usuario.</td>
+    </tr>
+  </table>
+
+  <div class="page-footer">
+    <span>MYTHIC — Documentación Técnica</span>
+    <span>§6–7 Auth y API</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  FRONTEND                                    -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="frontend"><span class="section-num">8</span>Frontend — Páginas y Componentes</h2>
+
+  <h3>Gestión del estado global</h3>
+  <p>
+    <code>AuthContext.jsx</code> verifica la sesión al cargar la aplicación mediante
+    una petición a <code>GET /api/info-usuario</code>. Expone <code>credentials</code>
+    (datos del usuario o <code>null</code>) y <code>cargando</code> (boolean) a todos
+    los componentes hijos. Las páginas protegidas verifican estos valores antes de renderizar.
+  </p>
+
+  <h3>Rutas registradas en <code>App.jsx</code></h3>
+  <table>
+    <tr><th>Ruta del cliente</th><th>Componente</th><th>Acceso</th><th>Descripción</th></tr>
+    <tr><td><code>/api/login</code></td><td>Login.jsx</td><td>Público</td><td>Formulario de inicio de sesión.</td></tr>
+    <tr><td><code>/api/registro</code></td><td>Registro.jsx</td><td>Público</td><td>Formulario de registro de nueva cuenta.</td></tr>
+    <tr><td><code>/api/principal</code></td><td>Principal.jsx</td><td>Protegido</td><td>Página de inicio con carrusel, features y reseñas.</td></tr>
+    <tr><td><code>/api/eventos</code></td><td>Categorias.jsx</td><td>Protegido</td><td>Catálogo completo con filtros por categoría, fabricante, condición, universo y ordenamiento.</td></tr>
+    <tr><td><code>/api/articulos/:id</code></td><td>InfoArticulo.jsx</td><td>Protegido</td><td>Vista detallada de un producto con imágenes, personajes, especificaciones y botones de acción.</td></tr>
+    <tr><td><code>/api/favoritos</code></td><td>Favoritos.jsx</td><td>Protegido</td><td>Wishlist del usuario con opción de eliminar o mover al carrito.</td></tr>
+    <tr><td><code>/api/carrito</code></td><td>Carrito.jsx</td><td>Protegido</td><td>Carrito de compras con subtotales, total y eliminación de artículos.</td></tr>
+    <tr><td><code>/api/info-usuario</code></td><td>InfoUsuario.jsx</td><td>Protegido</td><td>Perfil del usuario: datos de cuenta y accesos directos.</td></tr>
+    <tr><td><code>/api/actualizar-usuario</code></td><td>ActualizarUsuario.jsx</td><td>Protegido</td><td>Formulario para modificar nombre_usuario, correo, nombre y apellido.</td></tr>
+    <tr><td><code>/api/olvide-password</code></td><td>OlvidePassword.jsx</td><td>Público</td><td>Formulario de recuperación de contraseña (funcionalidad pendiente).</td></tr>
+    <tr><td><code>/api/nueva-contrasena/:token</code></td><td>NuevaContraseña.jsx</td><td>Público</td><td>Formulario de restablecimiento de contraseña (funcionalidad pendiente).</td></tr>
+  </table>
+
+  <h3>Componentes reutilizables</h3>
+  <table>
+    <tr><th>Componente</th><th>Ubicación</th><th>Función</th></tr>
+    <tr>
+      <td><code>Header.jsx</code></td><td>components/</td>
+      <td>Barra de navegación fija con logo MYTHIC, enlace al catálogo, perfil e ícono SVG del carrito.</td>
+    </tr>
+    <tr>
+      <td><code>Footer.jsx</code></td><td>components/</td>
+      <td>Pie de página con enlaces legales e iconos de redes sociales. Acepta prop <code>fixed</code> (default: <code>true</code>); en Registro se usa <code>fixed={false}</code> para que fluya con el contenido.</td>
+    </tr>
+    <tr>
+      <td><code>Alerta.jsx</code></td><td>components/</td>
+      <td>Componente de mensaje contextual (éxito / error) usado en formularios y acciones de carrito/wishlist.</td>
+    </tr>
+  </table>
+
+  <h3>Paleta de colores y estilos</h3>
+  <p>
+    El diseño utiliza <strong>Tailwind CSS</strong> con la paleta <code>sky</code> como
+    color primario (<code>sky-500</code> para elementos interactivos, <code>sky-800/900</code>
+    para tarjetas de producto). El fondo general de las páginas es blanco o
+    <code>gray-100</code>. Las alertas utilizan verde (<code>emerald</code>) para éxito
+    y rojo (<code>red</code>) para error.
+  </p>
+
+  <div class="page-footer">
+    <span>MYTHIC — Documentación Técnica</span>
+    <span>§8 Frontend</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  FUNCIONALIDADES + DATOS + ALCANCE           -->
+<!-- ════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2 id="features"><span class="section-num">9</span>Funcionalidades Implementadas</h2>
+
+  <h3>Autenticación y gestión de cuenta</h3>
+  <ul>
+    <li>Registro con validación en frontend (longitud, formato de correo, contraseñas coincidentes) y verificación de unicidad en backend.</li>
+    <li>Login con cookie JWT httpOnly de 24 horas.</li>
+    <li>Logout limpia la cookie del servidor.</li>
+    <li>Vista de perfil con datos de cuenta (nombre, apellido, nombre_usuario, correo, teléfono).</li>
+    <li>Actualización de datos personales protegida por contraseña actual.</li>
+    <li>Avatar generado con las iniciales del usuario.</li>
+  </ul>
+
+  <h3>Catálogo de productos</h3>
+  <ul>
+    <li>Listado filtrable en tiempo real (sin recarga de página) por categoría, fabricante, condición y universo/editorial.</li>
+    <li>Ordenamiento por precio ascendente/descendente y nombre A–Z.</li>
+    <li>Contador de resultados y botón "Limpiar filtros" contextual.</li>
+    <li>Tarjetas de producto con imagen (<code>object-fit: cover</code>), nombre, precio en MXN, condición (verde/ámbar/violeta), disponibilidad de stock y badge de edición limitada.</li>
+  </ul>
+
+  <h3>Vista de artículo</h3>
+  <ul>
+    <li>Imagen principal, badges de tipo, condición y edición limitada.</li>
+    <li>Sección de personajes asociados con nombre heroico, nombre real y universo.</li>
+    <li>Tabla de especificaciones: fabricante, escala, altura, peso, fecha de lanzamiento.</li>
+    <li>Precio formateado en MXN y contador de stock en tiempo real.</li>
+    <li>Botón <em>Wishlist</em>: siempre activo (se puede guardar sin stock).</li>
+    <li>Botón <em>Agregar al carrito</em>: deshabilitado si <code>stock = 0</code>.</li>
+    <li>Alertas de feedback sin <code>window.alert()</code>, con auto-dismiss a los 3.5 segundos.</li>
+  </ul>
+
+  <h3>Wishlist</h3>
+  <ul>
+    <li>Creación automática de la wishlist al agregar el primer ítem.</li>
+    <li>Grid de tarjetas con imagen, precio, condición y disponibilidad.</li>
+    <li>Eliminación optimista (el ítem desaparece instantáneamente sin recargar).</li>
+    <li>Botón "Agregar al carrito" desde la wishlist: deshabilitado si el artículo está sin stock.</li>
+    <li>Enlace directo "Ver artículo" a la vista de detalle.</li>
+  </ul>
+
+  <h3>Carrito de compras</h3>
+  <ul>
+    <li>Un carrito por cliente, persistente en la base de datos.</li>
+    <li>Al agregar un producto que ya existe en el carrito, se incrementa la cantidad.</li>
+    <li>Al cargar el carrito, el backend <strong>elimina automáticamente</strong> los ítems cuyo <code>stock = 0</code>.</li>
+    <li>Total calculado (precio × cantidad por cada ítem) y conteo de artículos.</li>
+    <li>Eliminación individual de ítems con actualización inmediata de la UI.</li>
+  </ul>
+
+  <h3>Carrusel de la página principal</h3>
+  <ul>
+    <li>Imágenes obtenidas dinámicamente de <code>producto_imagenes WHERE es_principal = true</code>.</li>
+    <li>Orden aleatorio (<code>ORDER BY RANDOM()</code>) en cada carga de página.</li>
+    <li>Animación CSS infinita con duración calculada en proporción al número de imágenes.</li>
+    <li>Todas las imágenes con <code>object-fit: cover; object-position: center</code> para visualización uniforme.</li>
+  </ul>
+
+  <h2 id="data"><span class="section-num">10</span>Datos de Catálogo</h2>
+
+  <table>
+    <tr><th>Entidad</th><th>Cantidad</th><th>Ejemplos destacados</th></tr>
+    <tr><td>Universos</td><td>10</td><td>Marvel 616, DC Universe, Dragon Ball, Animeverse, NBA, Fútbol Internacional</td></tr>
+    <tr><td>Franquicias</td><td>32</td><td>Avengers, X-Men, Spider-Man, Justice League, Dragon Ball Z, Strange Tales, MHA Season 7</td></tr>
+    <tr><td>Personajes</td><td>43</td><td>Spider-Man, Batman, Goku, Venom, Thanos, Ghost Rider, Wolverine, She Hulk, Charizard, Messi, Jordan</td></tr>
+    <tr><td>Fabricantes</td><td>33</td><td>Hot Toys, Hasbro, Bandai, Funko, Eaglemoss, Spin Master, Banpresto, Adidas, Jordan, Panini</td></tr>
+    <tr><td>Categorías</td><td>7</td><td>Figuras de Acción, Estatuas y Dioramas, Funko Pop, Cómics y Cartas, Réplicas, Ropa y Accesorios, Coleccionables</td></tr>
+    <tr><td>Productos</td><td>43</td><td>Hot Toys Hulkbuster ($12,999), Air Jordan 1985 ($18,999), Venom Hot Toys ($11,499), Charizard TCG ($4,999)</td></tr>
+    <tr><td>Imágenes</td><td>43+</td><td>Una imagen principal por producto (URLs reales de tiendas y marketplaces)</td></tr>
+  </table>
+
+  <h2 id="scope"><span class="section-num">11</span>Alcance del Proyecto</h2>
+
+  <h3>Lo que incluye</h3>
+  <ul>
+    <li>Sistema completo de autenticación con JWT y cookies seguras.</li>
+    <li>Catálogo de 43 productos coleccionables con metadatos ricos (personajes, universos, fabricantes, condición, escala, precio, stock).</li>
+    <li>Experiencia de compra completa: exploración → detalle → wishlist / carrito.</li>
+    <li>Gestión de perfil de usuario con datos de cuenta y datos personales separados.</li>
+    <li>Página principal con carrusel dinámico y aleatorio de imágenes reales de productos.</li>
+    <li>Infraestructura lista para desarrollo y producción mediante Docker Compose.</li>
+    <li>Base de datos con schema robusto que soporta cupones, reseñas, inventario y listas múltiples (estructuras listas para implementación futura).</li>
+  </ul>
+
+  <h3>Fuera del alcance actual</h3>
+  <ul>
+    <li>Pasarela de pago (Stripe, PayPal, MercadoPago).</li>
+    <li>Gestión de envíos y logística.</li>
+    <li>Facturación electrónica.</li>
+    <li>Panel de administración para gestión de inventario.</li>
+    <li>Sistema de reseñas (schema listo, interfaz pendiente).</li>
+    <li>Cupones y descuentos (schema listo, lógica pendiente).</li>
+    <li>Recuperación de contraseña por email (endpoints existentes devuelven 501).</li>
+    <li>Autenticación con proveedores externos (OAuth / Google / GitHub).</li>
+  </ul>
+
+  <div class="info-box">
+    <strong>Extensibilidad:</strong> El schema de la base de datos fue diseñado con estas funcionalidades en mente.
+    Las tablas <code>cupones</code>, <code>resenas</code> e <code>inventario_movimientos</code> ya existen
+    y están relacionadas correctamente, lo que reduce significativamente el esfuerzo para implementarlas
+    en una siguiente iteración.
+  </div>
+
+  <div class="page-footer">
+    <span>MYTHIC — Documentación Técnica v1.0</span>
+    <span>Junio 2026 · Marcos · Hugo · Ángel</span>
+  </div>
+</div>
+
+</body>
+</html>

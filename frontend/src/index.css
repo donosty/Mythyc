@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CARRUSEL */
+.carousel {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    margin-top: 5rem;
+}
+.carousel-track {
+    display: flex;
+    animation: scroll linear infinite;
+}
+.carousel img {
+    width: 40rem;
+    height: 20rem;
+    object-fit: cover;
+}

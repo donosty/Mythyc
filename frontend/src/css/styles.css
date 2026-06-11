@@ -1,0 +1,338 @@
+
+/* GLOBALES */
+
+html {
+    box-sizing: border-box;
+    font-size: 62.5%; /* 1REM = 10px */
+}
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body{
+
+    font-family:  "Nunito";
+}
+
+h1, h2, h3{
+
+    font-family: "Red Hat Display";
+    font-size: 2rem;
+}
+
+p{
+
+    color: #000;
+}
+
+/* HEADER */
+
+.header-index{
+
+    padding: 2rem;
+    background-color: #26ade4;
+}
+
+.nav-index{
+
+    width: 100%;
+    height: 100%;
+}
+
+.nav-categorias{
+
+    padding: 2rem;
+    background-color: #26ade4;
+    width: 100%;
+}
+
+.link {
+
+    text-decoration: none;
+    color: #000;
+    vertical-align: middle;
+    font-family: "Red Hat Display";
+    transition: color 0.3s ease;
+}
+
+.link:hover{
+
+    color: #FFFF;
+}
+
+.link-header-index{
+
+    font-size: 2rem;
+}
+
+.input{
+
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 0.5rem;
+}
+
+.input::placeholder{
+
+    color: #000;
+}
+
+.input-header-index{
+
+    width: 50%;
+    font-size: 2rem;
+}
+.input-header-categorias{
+
+    width: 65%;
+    font-size: 2rem;
+}
+
+.icono-lupa{
+
+    width: 100%;
+}
+
+nav div,
+nav .div-header-categorias{
+
+    height: 4rem;
+    width: 2%;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    border-right: 2px solid #000;
+    background-color: #FFFF;
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+
+nav div{
+
+    margin-left: -16rem;
+}
+
+nav .div-header-categorias{
+
+    margin-left: -26rem;
+}
+
+/* CARRUSEL */
+.carousel {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    margin-top: 5rem;
+}
+.carousel-track {
+    display: flex;
+    width: calc(300px * 5); /* Ajusta según la cantidad de imágenes */
+    animation: scroll 10s linear infinite;
+}
+.carousel img {
+    width: 40rem;
+    height: 25rem;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-1500px); }
+}
+
+/* FOOTER */
+footer{
+
+    width: 100%;
+    z-index: 1;
+}
+
+.footer-fixed{
+
+    position: fixed;
+    bottom: 0;
+}
+
+footer div{
+
+    background-color: #000;
+    width: 100%;
+    padding: 1rem;
+}
+
+footer div a{
+
+    color: #FFFF;
+    text-decoration: none;
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s ease;
+}
+
+footer div a:hover{
+
+    color: #d2e5f9;
+    text-decoration: underline;
+}
+
+footer div h2{
+
+    font-size: 6rem;
+    text-align: center;
+}
+
+footer .col .container-links-footer{
+
+    width: 50%;
+    margin: 0 auto;
+}
+
+footer .col div img{
+
+    width: 10%;
+}
+
+.container-imagenes-footer{
+
+    width: 100%;
+}
+
+
+
+/* INICIO DE SESION */
+.container_div_form{
+
+    margin-top: 2rem;
+    width: 100%;
+}
+
+.div_form_sesion,
+.div_form_registro{
+
+    margin: 0 auto;
+    padding: 3rem;
+    width: 25%;
+}
+
+.titulo_sesion{
+
+    margin-top: 4rem;
+}
+
+.titulo_sesion h3{
+
+    font-size: 3.5rem;
+    text-align: center;
+}
+
+.form_sesion,
+.form_registro{
+
+    width: 100%;
+    padding: 1rem;
+    margin-left: 0 auto;
+}
+
+.form_sesion div,
+.form_registro div{
+
+    display: block;
+}
+
+.form_sesion div label{
+
+    font-size: 1.8rem;
+    display: block;
+}
+
+.form_registro div label{
+
+    font-size: 1.8rem;
+    display: block;
+}
+
+.form_sesion div input{
+
+    font-size: 1.8rem;
+    width: 100%;
+}
+
+.form_registro div input{
+
+    font-size: 1.8rem;
+    width: 100%;
+}
+
+.boton_activado_sesion,
+.boton_activado_registro{
+
+    background-color: #4dbce9;
+    border: none;
+    font-size: 2rem;
+    width: 75%;
+    color: #FFFF;
+    margin: 0 auto;
+    transition: color 0.4s ease;
+}
+
+.boton_desactivado_registro,
+.boton_desactivado_sesion{
+
+    background-color: #a1d4f3;
+    border: none;
+    font-size: 2rem;
+    width: 75%;
+    color: #000;
+    margin: 0 auto;
+}
+
+.form_sesion .boton_activado_sesion:hover,
+.form_registro .boton_activado_registro:hover{
+
+    background-color: #26ade4;
+    color: #000;
+}
+
+/* CATEGORIAS */
+
+.container-aside-categorias{
+
+    width: 20%;
+    height: 100%;
+    border-right: 6px solid #26ade4;
+    position: fixed;
+    margin-top: 8rem;
+}
+
+.aside-categorias{
+
+    width: 100%;
+    top: 0;
+    right: 0;
+    background-color: #fff;
+    color: #000;
+    text-align: center;
+}
+
+.link-aside-categorias{
+
+    display: block;
+    margin-top: 2rem;
+    font-size: 2rem;
+    color: #000;
+}
+
+.main-categorias{
+
+    width: 75%;
+    margin-left: 22%;
+    margin-top: 10rem;
+    margin-bottom: 5rem;
+}
+
+.main-categorias-contenido{
+
+    width: 100%;
+}
